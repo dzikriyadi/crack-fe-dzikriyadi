@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Booking Details | Nimbus Events</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#653c00",
+                        "inverse-surface": "#303030",
+                        "on-surface-variant": "#3d484d",
+                        "on-primary-fixed-variant": "#004d61",
+                        "on-background": "#1b1b1b",
+                        "surface-bright": "#f9f9f9",
+                        "secondary-container": "#bfe9fb",
+                        "secondary": "#3c6473",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#673d00",
+                        "secondary-fixed": "#bfe9fb",
+                        "inverse-on-surface": "#f1f1f1",
+                        "primary": "#006780",
+                        "tertiary-fixed": "#ffddbb",
+                        "inverse-primary": "#5ad5fd",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f3f3",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#224c5a",
+                        "surface-container": "#eeeeee",
+                        "surface": "#f9f9f9",
+                        "secondary-fixed-dim": "#a4cdde",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb867",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed-dim": "#5ad5fd",
+                        "surface-dim": "#dadada",
+                        "surface-variant": "#e2e2e2",
+                        "on-secondary-fixed": "#001f28",
+                        "primary-fixed": "#b8eaff",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#426a79",
+                        "on-primary-container": "#004c5f",
+                        "tertiary": "#885200",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#006780",
+                        "on-primary-fixed": "#001f28",
+                        "tertiary-container": "#f2a23e",
+                        "primary-container": "#40c1e9",
+                        "background": "#f9f9f9",
+                        "outline-variant": "#bcc8ce",
+                        "on-tertiary-fixed": "#2b1700",
+                        "outline": "#6d797e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .signature-gradient {
+            background: linear-gradient(135deg, #40c1e9 0%, #006780 100%);
+        }
+
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+    <script>
+        function updateQuantity(change) {
+            const qtyInput = document.getElementById('ticket-qty');
+            const guestFieldsContainer = document.getElementById('extra-guests-container');
+            const totalPriceDisplays = document.querySelectorAll('.total-price-display');
+            const summaryQtyDisplay = document.getElementById('summary-qty');
+            const footerQtyDisplay = document.getElementById('footer-qty');
+
+            let currentQty = parseInt(qtyInput.value);
+            let newQty = currentQty + change;
+
+            if (newQty < 1) newQty = 1;
+            if (newQty > 10) newQty = 10;
+
+            qtyInput.value = newQty;
+
+            // Update Price and Summary Labels
+            const unitPrice = 145;
+            const total = newQty * unitPrice;
+            totalPriceDisplays.forEach(el => el.textContent = `$${total.toFixed(2)}`);
+            summaryQtyDisplay.textContent = `${newQty}x General Admission`;
+            footerQtyDisplay.textContent = `${newQty}x General Admission`;
+
+            // Handle Dynamic Guest Fields
+            guestFieldsContainer.innerHTML = '';
+            for (let i = 2; i <= newQty; i++) {
+                const guestSection = document.createElement('div');
+                guestSection.className = 'pt-8 border-t border-outline-variant/20 space-y-8 animate-in fade-in duration-500';
+                guestSection.innerHTML = `
+                    <h3 class="text-xl font-bold text-primary">Guest ${i} Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant ml-1">Guest ${i} Full Name</label>
+                            <input class="w-full px-5 py-4 bg-surface-container-high border-none rounded-xl focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40" placeholder="Full Name" type="text">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant ml-1">Guest ${i} Phone Number (Optional)</label>
+                            <input class="w-full px-5 py-4 bg-surface-container-high border-none rounded-xl focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40" placeholder="+1 (555) 000-0000" type="tel">
+                        </div>
+                    </div>
+                `;
+                guestFieldsContainer.appendChild(guestSection);
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.04)] font-['Inter'] antialiased tracking-tight">
+        <div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+            <div class="flex items-center gap-4">
+                <button class="active:scale-95 transition-transform text-slate-500">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <span class="text-lg font-bold tracking-tighter text-slate-900 dark:text-white">Nimbus Events</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <nav class="hidden md:flex gap-8 items-center">
+                    <a class="text-slate-500 hover:text-sky-500 transition-colors duration-300" href="#">Explore</a>
+                    <a class="text-sky-600 dark:text-sky-400 font-semibold transition-colors duration-300"
+                        href="#">Tickets</a>
+                    <a class="text-slate-500 hover:text-sky-500 transition-colors duration-300" href="#">Saved</a>
+                </nav>
+                <div class="flex items-center gap-2 text-sky-500 dark:text-sky-400">
+                    <span class="material-symbols-outlined">account_circle</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="pt-32 pb-24 px-6 max-w-7xl mx-auto">
+        <!-- Hero Section: Editorial Authority -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+            <div class="lg:col-span-7 flex flex-col justify-end">
+                <span
+                    class="text-[0.75rem] uppercase tracking-[0.05em] font-bold font-label text-primary mb-4">Confirmed
+                    Details</span>
+                <h1 class="text-[3.5rem] leading-[1.1] font-extrabold tracking-[-0.02em] text-on-surface mb-8">
+                    Stellar Symphony: <br />A Night in the Observatory
+                </h1>
+                <p class="text-lg leading-relaxed text-on-surface-variant max-w-xl">
+                    Experience an immersive audiovisual journey through the cosmos, featuring live orchestral
+                    performances synchronized with high-definition deep space imagery.
+                </p>
+            </div>
+            <div class="lg:col-span-5">
+                <div class="aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl shadow-on-surface/5">
+                    <img class="w-full h-full object-cover"
+                        data-alt="dramatic concert hall with blue stage lighting, silhouetted orchestra, and large cosmic nebula projection in background"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAylA3bpZEIVAdZUUq8uqlx2amN-z-TyG1TE9-_ITS62CGK6DJzPgavvtJBXevvcQB9JUk_H7RBsEMERnxGbZw-7hOENvuRR1DVeUlbGL6TIfp9f8fAXEe_I6XmJnRSt9cuI7MxjECTKeQxTWSVznrau0_r9p6w5aRlk7lONfnG_mRVLGr7mpUQs-5Ptp-8l_OF6aTBVScDZ3ZMPi8Al6j9ZGnhCjgXUfl34km9x8lmWfsn0K2Nt2EVi5-TfzT0_6_Y6z7n04srbQ" />
+                </div>
+            </div>
+        </div>
+        <!-- Bento Grid: Event Info & Summary -->
+        <section class="grid grid-cols-1 gap-6 mb-20 lg:grid-cols-4 md:grid-cols-2">
+            <div
+                class="md:col-span-1 p-8 rounded-2xl bg-surface-container-low flex flex-col justify-between min-h-[200px]">
+                <span class="material-symbols-outlined text-primary text-3xl">calendar_today</span>
+                <div>
+                    <h3 class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant mb-1">Date
+                    </h3>
+                    <p class="text-xl font-semibold">October 24, 2024</p>
+                </div>
+            </div>
+            <div
+                class="md:col-span-1 p-8 rounded-2xl bg-surface-container-low flex flex-col justify-between min-h-[200px]">
+                <span class="material-symbols-outlined text-primary text-3xl">schedule</span>
+                <div>
+                    <h3 class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant mb-1">Time
+                    </h3>
+                    <p class="text-xl font-semibold">19:30 — 22:00</p>
+                </div>
+            </div>
+            <div
+                class="md:col-span-1 p-8 rounded-2xl bg-surface-container-low flex flex-col justify-between min-h-[200px]">
+                <div class="flex justify-between items-start">
+                    <span class="material-symbols-outlined text-primary text-3xl">confirmation_number</span>
+                    <!-- Ticket Quantity Selector -->
+                    <div class="flex items-center bg-white rounded-full p-1 border border-outline-variant/30 shadow-sm">
+                        <button
+                            class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-primary"
+                            onclick="updateQuantity(-1)" type="button">
+                            <span class="material-symbols-outlined text-lg">remove</span>
+                        </button>
+                        <input class="w-8 text-center border-none p-0 text-sm font-bold bg-transparent focus:ring-0"
+                            id="ticket-qty" readonly="" type="text" value="1" />
+                        <button
+                            class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container transition-colors text-primary"
+                            onclick="updateQuantity(1)" type="button">
+                            <span class="material-symbols-outlined text-lg">add</span>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant mb-1">Ticket
+                        Type</h3>
+                    <p class="text-xl font-semibold" id="summary-qty">1x General Admission</p>
+                </div>
+            </div>
+            <div class="md:col-span-1 p-8 rounded-2xl bg-primary-fixed flex flex-col justify-between min-h-[200px]">
+                <span class="material-symbols-outlined text-on-primary-fixed-variant text-3xl">payments</span>
+                <div>
+                    <h3
+                        class="text-[0.75rem] uppercase tracking-widest font-bold text-on-primary-fixed-variant/70 mb-1">
+                        Total Price</h3>
+                    <p class="total-price-display text-3xl font-extrabold text-on-primary-fixed">$145.00</p>
+                </div>
+            </div>
+        </section>
+        <!-- Form Section: Personal Information -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-16">
+            <div class="lg:col-span-4">
+                <h2 class="text-3xl font-bold tracking-tight mb-6">Guest Details</h2>
+                <p class="text-on-surface-variant leading-relaxed mb-8">
+                    Please provide the primary contact information for this booking. Tickets will be sent digitally to
+                    the email address provided.
+                </p>
+                <div class="p-6 rounded-xl bg-surface-container-highest/30 border border-outline-variant/10">
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary">info</span>
+                        <p class="text-sm text-on-surface-variant">
+                            All tickets are non-refundable but can be transferred to another guest up to 24 hours before
+                            the event.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-8">
+                <form class="space-y-12">
+                    <div class="space-y-8">
+                        <h3 class="text-xl font-bold text-primary">Primary Contact</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Input Group -->
+                            <div class="space-y-2">
+                                <label
+                                    class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant ml-1">First
+                                    Name</label>
+                                <input
+                                    class="w-full px-5 py-4 bg-surface-container-high border-none rounded-xl focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                                    placeholder="John" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label
+                                    class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant ml-1">Last
+                                    Name</label>
+                                <input
+                                    class="w-full px-5 py-4 bg-surface-container-high border-none rounded-xl focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                                    placeholder="Doe" type="text" />
+                            </div>
+                            <div class="md:col-span-2 space-y-2">
+                                <label
+                                    class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant ml-1">Email
+                                    Address</label>
+                                <input
+                                    class="w-full px-5 py-4 bg-surface-container-high border-none rounded-xl focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                                    placeholder="john.doe@example.com" type="email" />
+                            </div>
+                            <div class="md:col-span-2 space-y-2">
+                                <label
+                                    class="text-[0.75rem] uppercase tracking-widest font-bold text-on-surface-variant ml-1">Phone
+                                    Number (Optional)</label>
+                                <input
+                                    class="w-full px-5 py-4 bg-surface-container-high border-none rounded-xl focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-on-surface-variant/40"
+                                    placeholder="+1 (555) 000-0000" type="tel" />
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Additional Guests Container -->
+                    <div class="space-y-12" id="extra-guests-container">
+                        <!-- Dynamically filled by JS -->
+                    </div>
+                    <!-- CTA Button -->
+                    <div class="pt-6">
+                        <button
+                            class="signature-gradient w-full md:w-auto px-12 py-5 text-white rounded-full font-bold text-lg shadow-2xl shadow-primary/20 active:scale-95 transition-all flex items-center justify-center gap-3"
+                            type="submit">
+                            Complete Booking
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    <!-- Floating Content Anchor -->
+    <div
+        class="fixed bottom-8 left-1/2 -translate-x-1/2 w-fit px-8 py-4 glass-panel bg-surface-container-lowest/80 rounded-full shadow-[0_32px_64px_-12px_rgba(0,0,0,0.12)] border border-outline-variant/10 flex items-center gap-8 z-40 md:flex hidden">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-sm">confirmation_number</span>
+            </div>
+            <div class="text-sm">
+                <p class="font-bold" id="footer-qty">1x General Admission</p>
+                <p class="text-[10px] uppercase tracking-widest text-on-surface-variant">Section B, Row 12</p>
+            </div>
+        </div>
+        <div class="w-[1px] h-8 bg-outline-variant/30"></div>
+        <div class="text-right">
+            <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Payable Now</p>
+            <p class="total-price-display text-lg font-extrabold text-primary">$145.00</p>
+        </div>
+    </div>
+</body>
+
+</html>
